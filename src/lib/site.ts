@@ -2,18 +2,18 @@ export const site = {
   name: 'Sasi Sundar',
   fullName: 'Bobbili Somanadh Vasudevara Sasi Sundar',
   college: 'PSCMR College of Engineering and Technology',
-  url: 'https://sasisundar.me',
-  title: 'Sasi Sundar | I command AI agents in the terminal to ship client software and automations',
+  url: 'https://sasisundar.vercel.app',
+  title: 'Sasi Sundar | Production web platforms and AI systems, built from the command line',
   description:
-    'I command AI agents in the terminal to ship client software and automations. Final-year B.Tech AIML student at PSCMR College of Engineering and Technology, Class of 2027.',
-  tagline: 'Final-year B.Tech AIML student · Class of 2027',
-  thesis: 'The human is the architectural decision-maker. AI is the execution team.',
+    "B. S. V. Sasi Sundar: final-year B.Tech AI & ML student ('27, 8.14 CGPA) seeking AI and SWE internships or full-time roles. Freelance builder of custom websites and web portals, including financepsuguide.com.",
+  tagline: "B.Tech AI & ML '27 · Visakhapatnam, India",
   email: 'sasisundhar2211@gmail.com',
   github: 'https://github.com/Sasisundar2211',
   linkedin: 'https://www.linkedin.com/in/sasi-sundar',
   x: 'https://x.com/SasiSundar09',
   location: 'Visakhapatnam, Andhra Pradesh, India · UTC+5:30',
-  graduation: 'B.Tech, Artificial Intelligence & Machine Learning · 2027',
+  /** Shown only when the file exists in public/. */
+  resume: '/BSV_Sasi_Sundar_Final_Resume_2026.pdf',
 } as const;
 
 export const nav = [

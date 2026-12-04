@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
-import { FooterOptin } from './Conversion';
 
 export function Footer() {
   return (
@@ -8,7 +7,10 @@ export function Footer() {
       <div className="mx-auto max-w-wide px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-8 sm:flex-row sm:justify-between">
           <div className="max-w-md">
-            <FooterOptin />
+            <p className="font-medium text-ink">{site.name}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Final-year AI &amp; ML builder. Open to AI and SWE roles and select freelance website builds.
+            </p>
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm sm:gap-x-16">

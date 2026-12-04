@@ -1,13 +1,10 @@
 /**
- * Lead intake: shared by the browser forms and the /api/lead route.
+ * Contact intake: shared by the browser form and the /api/lead route.
  * Pure and isomorphic. Nothing here touches the network or the filesystem.
  */
 export const intents = {
-  build: 'Automate a manual business workflow (n8n / APIs / Next.js)',
-  role: 'Discuss a 2027 Applied AI, Forward Deployed, or SWE role',
-  audit: 'Request a free 15-minute workflow audit',
-  guide: '5-page Claude Code CLI guide + CommandBuild WhatsApp invite',
-  toolkit: 'Runnable files behind a post',
+  role: 'Discuss an internship or full-time role (AI / SWE / Applied AI)',
+  website: 'Hire me to build a custom website or web portal',
 } as const;
 
 export type Intent = keyof typeof intents;
@@ -15,8 +12,8 @@ export type Intent = keyof typeof intents;
 export interface Lead {
   intent: Intent;
   name: string;
-  contact: string;
-  contactKind: 'email' | 'whatsapp';
+  email: string;
+  message: string;
   page: string;
 }
 
@@ -37,12 +34,11 @@ export function parseLead(input: unknown): ParseResult {
   const intent = str(raw.intent, 20);
   if (!(intent in intents)) return { ok: false, error: 'Pick what you need.' };
 
-  const contact = str(raw.contact, 120);
-  const digits = contact.replace(/[\s()+-]/g, '');
-  let contactKind: Lead['contactKind'];
-  if (EMAIL.test(contact)) contactKind = 'email';
-  else if (/^\d{8,15}$/.test(digits)) contactKind = 'whatsapp';
-  else return { ok: false, error: 'Enter a valid email or WhatsApp number.' };
+  const email = str(raw.email, 120);
+  if (!EMAIL.test(email)) return { ok: false, error: 'Enter a valid email address.' };
+
+  const message = str(raw.message, 2000);
+  if (!message) return { ok: false, error: 'Add a short message.' };
 
   return {
     ok: true,
@@ -51,8 +47,8 @@ export function parseLead(input: unknown): ParseResult {
     lead: {
       intent: intent as Intent,
       name: str(raw.name, 80),
-      contact,
-      contactKind,
+      email,
+      message,
       page: str(raw.page, 200),
     },
   };

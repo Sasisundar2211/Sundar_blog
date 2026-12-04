@@ -31,10 +31,10 @@ const personLd = {
   email: site.email,
   sameAs: [site.github, site.linkedin, site.x],
   alternateName: site.fullName,
-  jobTitle: 'B.Tech AIML student',
+  jobTitle: 'AI & ML Engineer (B.Tech 2027)',
   description: site.description,
   knowsAbout: [
-    'AI agents', 'Claude Code', 'Command-line workflows', 'n8n', 'API automation',
+    'AI agents', 'LangGraph', 'Claude Code', 'Command-line workflows', 'Web development',
     'Next.js', 'Supabase', 'Razorpay', 'Python',
   ],
   alumniOf: { '@type': 'CollegeOrUniversity', name: site.college },

@@ -1,0 +1,49 @@
+---
+title: "Inside financepsuguide.com: The Architecture Behind a Solo Client Platform"
+date: "2026-12-04"
+category: "Build Notes"
+summary: "How the payment pipeline, the database locks and the view-only PDF reader fit together in the exam-prep platform I built and launched solo."
+---
+
+financepsuguide.com is a commercial exam-prep platform for PSU Finance Officer exams. I built and launched it solo, end-to-end. This post walks through the three parts of the architecture that carry the most weight: payments, access state, and the document reader.
+
+## The stack
+
+Next.js App Router on the frontend, Supabase for auth and PostgreSQL, Razorpay for payments, and pdfjs-dist for rendering study material. The study library is organised as a bookshelf: each subject expands into chapters and topic notes, and students buy 3, 6 or 12-month access.
+
+## Payments: the webhook decides, not the browser
+
+The checkout modal reports success in the browser, and a browser can lie or lose its connection. So the browser never grants access. The pipeline runs on the server:
+
+-> Razorpay sends a webhook when a payment completes
+-> The server verifies the HMAC SHA-256 signature before it reads the payload
+-> A verified event marks the order paid and creates the enrollment
+
+The browser callback only updates the screen. It never writes an enrollment.
+
+## Access state: idempotent PostgreSQL locks
+
+Payment providers retry webhooks, so the same event can arrive more than once. If each delivery created an enrollment, one payment could produce duplicate access records and a messy support queue.
+
+Each order carries its fulfillment state in PostgreSQL. The webhook handler takes a lock on that state, checks whether the order is already fulfilled, and only then provisions access. A repeated delivery finds the order fulfilled and exits without writing anything.
+
+The acceptance test is to send the same valid event ten times and confirm the student ends up with exactly one enrollment.
+
+The result: student onboarding went from a 48-hour manual process to 1.8 seconds across 120 test checkout runs. That figure comes from test runs, not a production SLA.
+
+## The reader: pixels, not files
+
+Paid study material has to be readable but not downloadable. An embedded PDF hands the browser the whole file and a save button, so the platform never sends the file at all:
+
+-> Source PDFs sit in private storage with no public URL
+-> A streaming endpoint checks the session and an active enrollment before it sends a byte
+-> pdfjs-dist renders each page onto an HTML5 canvas, so the browser only holds pixels for the page on screen
+-> Every rendered page carries a translucent diagonal watermark with the reader's details
+
+View-only on the web is deterrence, not DRM. Anyone can photograph a screen. The watermark is what makes a leaked page traceable to one account, and that is the control that changes behaviour.
+
+## What I would tell another solo builder
+
+Decide early which single component owns each fact. The webhook owns "money arrived". The database lock owns "access exists". The streaming endpoint owns "this person may read this page". When one place owns a fact, a bug has one place to live.
+
+[Visit financepsuguide.com](https://financepsuguide.com) or [inspect the source on GitHub](https://github.com/Sasisundar2211/finance_psu_guide).

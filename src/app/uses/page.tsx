@@ -22,7 +22,8 @@ export default function Uses() {
             <><strong className="font-semibold text-ink">CLI Coding Agents:</strong> Claude Code Pro (sole recurring paid subscription) and Cursor</>,
             <><strong className="font-semibold text-ink">Multi-Model Workspace:</strong> GetMulti (lifetime plan), Gemini, and ChatGPT</>,
             <><strong className="font-semibold text-ink">Application Stack:</strong> Next.js, Supabase, HTML5 Canvas (pdfjs-dist), and Razorpay APIs</>,
-            <><strong className="font-semibold text-ink">Automation &amp; Storage:</strong> n8n, Google Drive, Git, and GitHub</>,
+            <><strong className="font-semibold text-ink">Agent Frameworks:</strong> LangGraph and Pydantic</>,
+            <><strong className="font-semibold text-ink">Code &amp; Storage:</strong> Git, GitHub, and Google Drive</>,
           ]}
         />
       </div>

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Doc } from '@/lib/format';
 import { formatDate, slugify } from '@/lib/format';
 import type { Project } from '@/lib/projects';
-import { ForwardIcon } from './Icons';
+import { ExternalIcon, ForwardIcon } from './Icons';
 
 export function Tag({ name, kind = 'posts' }: { name: string; kind?: 'posts' | 'notes' }) {
   return (
@@ -77,21 +77,27 @@ export function ArticleRow({ doc }: { doc: Doc }) {
   );
 }
 
-export function ProjectRow({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: Project }) {
   return (
-    <li>
-      <Link
-        href={`/projects/${project.slug}`}
-        className="group grid gap-1 py-5 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
-      >
-        <span className="font-semibold tracking-[-0.01em] text-ink group-hover:text-accent">
-          {project.name}
-        </span>
-        <span className="text-[.95rem] leading-relaxed text-muted">{project.tagline}</span>
-        <span className={`text-sm ${project.client ? 'text-accent' : 'text-faint'}`}>
-          {project.label ?? 'Open source'}
-        </span>
-      </Link>
+    <li className="py-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">{project.name}</h3>
+        <span className={`text-sm ${project.client ? 'text-accent' : 'text-faint'}`}>{project.badge}</span>
+      </div>
+      <p className="mt-2 max-w-3xl text-[.95rem] leading-relaxed text-muted">{project.description}</p>
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {project.links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-ink underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+          >
+            {l.label} <ExternalIcon />
+          </a>
+        ))}
+      </div>
     </li>
   );
 }

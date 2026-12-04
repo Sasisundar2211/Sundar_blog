@@ -1,10 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { getAll, allTags, slugify } from '@/lib/content';
-import { projects } from '@/lib/projects';
 import { site } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const statics = ['', '/writing', '/projects', '/notes', '/about', '/now', '/uses', '/contact'].map((p) => ({
+  const statics = ['', '/writing', '/projects', '/notes', '/about', '/now', '/uses', '/work', '/contact'].map((p) => ({
     url: `${site.url}${p}`,
     lastModified: new Date(),
     changeFrequency: (p === '' || p === '/writing' ? 'weekly' : 'monthly') as 'weekly' | 'monthly',
@@ -18,13 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const projectPages = projects.map((p) => ({
-    url: `${site.url}/projects/${p.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
-
   const tagPages = allTags('posts').map(([name]) => ({
     url: `${site.url}/writing/tag/${slugify(name)}`,
     lastModified: new Date(),
@@ -32,5 +24,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.4,
   }));
 
-  return [...statics, ...docs, ...projectPages, ...tagPages];
+  return [...statics, ...docs, ...tagPages];
 }

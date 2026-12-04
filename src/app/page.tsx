@@ -1,74 +1,84 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import Link from 'next/link';
 import { getAll } from '@/lib/content';
-import { featuredProjects } from '@/lib/projects';
-import { ArticleRow, ProjectRow, SectionHeading } from '@/components/Cards';
-import { AuditStrip, GuideBanner, IntakeCard } from '@/components/Conversion';
+import { projects } from '@/lib/projects';
+import { ArticleRow, ProjectCard, SectionHeading } from '@/components/Cards';
+import { ContactCard } from '@/components/Contact';
+import { Credentials } from '@/components/Credentials';
 import { ExternalIcon, ForwardIcon } from '@/components/Icons';
 import { site } from '@/lib/site';
+
+// Checked at build time, so the button appears on the first deploy after the PDF is added.
+const hasResume = existsSync(path.join(process.cwd(), 'public', site.resume));
+
+const primary =
+  'inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper transition hover:opacity-90 active:scale-[0.98] sm:px-5';
+const secondary =
+  'inline-flex items-center gap-1.5 rounded-lg border border-rule px-4 py-2.5 text-sm font-medium text-ink transition hover:border-ink/40 active:scale-[0.98] sm:px-5';
 
 export default function Home() {
   const posts = getAll('posts').slice(0, 3);
 
   return (
     <div className="mx-auto max-w-wide px-5 sm:px-8">
-      {/* Hero: what it is, who it is for, why it matters, what to do next. */}
+      {/* Hero */}
       <section className="pb-16 pt-8 sm:pb-20 sm:pt-20">
         <p className="text-[12px] text-muted sm:text-[13px]">
-          B. S. V. Sasi Sundar · Final-Year AIML (Class of 2027) · Visakhapatnam, India
+          B. S. V. Sasi Sundar · B.Tech AI &amp; ML &rsquo;27 (8.14 CGPA) · Visakhapatnam, India (Open
+          to Global Remote &amp; Relocation)
         </p>
         <h1 className="mt-3 max-w-4xl text-[1.75rem] font-semibold leading-[1.12] tracking-[-0.03em] sm:mt-4 sm:text-[2.75rem] sm:tracking-[-0.035em]">
-          I ship full-stack web platforms and AI automations from the command line.
+          I build production web platforms and AI systems from the command line.
         </h1>
-        <div className="mt-4 max-w-[42rem] space-y-2.5 text-[15px] leading-relaxed text-ink sm:mt-6 sm:space-y-3 sm:text-base">
+        <div className="mt-4 max-w-[46rem] space-y-2.5 text-[15px] leading-relaxed text-ink sm:mt-6 sm:space-y-3 sm:text-base">
           <p>
-            <strong className="font-semibold">For founders &amp; businesses:</strong> I replace slow,
-            manual data entry and bloated software with custom Next.js portals and n8n/API pipelines.
+            <strong className="font-semibold">For Engineering &amp; AI Teams:</strong> Final-year AI
+            &amp; ML builder seeking internships or full-time roles at well-funded startups and leading
+            tech companies (Google, Anthropic, OpenAI, Amazon, and peers). Backed by internships at
+            BharatVersity (held at BITS Pilani, Hyderabad Campus), Edunet Foundation (Microsoft &amp; SAP
+            TechSaksham via AICTE), and CSC India, plus a published IoT security paper at ICRICT-2024.
           </p>
           <p>
-            <strong className="font-semibold">For 2027 hiring teams:</strong> I share reproducible
-            terminal workflows, evaluation harnesses, and live client architecture for Applied AI,
-            Forward Deployed, and SWE roles.
+            <strong className="font-semibold">For Clients (Freelance):</strong> I design, build, and
+            deploy fast, custom websites and web portals end-to-end (live client delivery:{' '}
+            <a href="https://financepsuguide.com" target="_blank" rel="noreferrer" className="underline decoration-accent/50 underline-offset-4 hover:decoration-accent">
+              financepsuguide.com
+            </a>
+            ).
           </p>
         </div>
-        <p className="mt-3 max-w-[42rem] text-[14px] leading-relaxed text-muted sm:mt-4 sm:text-[15px]">
-          Every build here links to real code and honest progress logs (currently completing{' '}
-          <Link href="/projects/finance-psu-guide" className="text-ink underline decoration-accent/50 underline-offset-4 hover:decoration-accent">
-            Finance PSU Guide
-          </Link>
-          , a ₹30,000 solo client platform).
-        </p>
         <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-paper transition hover:opacity-90 active:scale-[0.98] sm:px-5"
-          >
-            Hire me for a build <ForwardIcon />
-          </Link>
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-rule px-4 py-2.5 text-sm font-medium text-ink transition hover:border-ink/40 active:scale-[0.98] sm:px-5"
-          >
-            Inspect my projects &amp; code <ForwardIcon />
+          {hasResume && (
+            <a href={site.resume} className={primary}>
+              Download Resume (PDF) <ForwardIcon />
+            </a>
+          )}
+          <Link href="/projects" className={hasResume ? secondary : primary}>
+            Inspect Projects &amp; Code <ForwardIcon />
           </Link>
         </div>
-      </section>
-
-      {/* Free audit: a zero-risk first step */}
-      <section className="pb-14">
-        <AuditStrip />
+        <p className="mt-4 text-sm">
+          <Link href="/work" className="inline-flex items-center gap-1 text-muted underline decoration-accent/50 underline-offset-4 hover:text-ink hover:decoration-accent">
+            Need a website built? Get in touch <ForwardIcon />
+          </Link>
+        </p>
       </section>
 
       {/* Work */}
       <section className="border-t border-rule py-14">
         <SectionHeading title="Selected work" href="/projects" hrefLabel="All projects" />
         <ul className="divide-y divide-rule">
-          {featuredProjects.map((p) => <ProjectRow key={p.slug} project={p} />)}
+          {projects.map((p) => <ProjectCard key={p.slug} project={p} />)}
         </ul>
       </section>
 
-      {/* Lead magnet */}
+      {/* Credentials */}
       <section className="border-t border-rule py-14">
-        <GuideBanner />
+        <SectionHeading title="Education & experience" href="/about" hrefLabel="Full profile" />
+        <div className="mt-6 max-w-3xl">
+          <Credentials compact />
+        </div>
       </section>
 
       {/* Writing */}
@@ -81,9 +91,8 @@ export default function Home() {
 
       {/* Contact */}
       <section className="border-t border-rule py-14">
-        <IntakeCard />
+        <ContactCard />
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
-          <span>Target roles: Applied AI Engineer, Forward Deployed Engineer, Solutions Architect, Software Engineer.</span>
           <a href={site.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-ink">GitHub <ExternalIcon /></a>
           <a href={site.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-ink">LinkedIn <ExternalIcon /></a>
           <a href={site.x} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-ink">X <ExternalIcon /></a>

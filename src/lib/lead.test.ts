@@ -2,20 +2,21 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parseLead } from './lead.ts';
 
-test('accepts an email or a WhatsApp number', () => {
-  const a = parseLead({ intent: 'build', contact: 'a@b.co', name: 'Ravi' });
-  assert.ok(a.ok && a.lead.contactKind === 'email');
-  const b = parseLead({ intent: 'guide', contact: '+91 98765 43210' });
-  assert.ok(b.ok && b.lead.contactKind === 'whatsapp');
+test('accepts a role or website enquiry with email and message', () => {
+  const a = parseLead({ intent: 'role', email: 'a@b.co', message: 'Hi', name: 'Ravi' });
+  assert.ok(a.ok && a.lead.name === 'Ravi');
+  const b = parseLead({ intent: 'website', email: 'a@b.co', message: 'Need a site' });
+  assert.ok(b.ok && b.lead.name === '');
 });
 
-test('rejects unknown intents and bad contacts', () => {
-  assert.equal(parseLead({ intent: 'spam', contact: 'a@b.co' }).ok, false);
-  assert.equal(parseLead({ intent: 'audit', contact: 'hello' }).ok, false);
+test('rejects unknown intents, bad emails and empty messages', () => {
+  assert.equal(parseLead({ intent: 'audit', email: 'a@b.co', message: 'x' }).ok, false);
+  assert.equal(parseLead({ intent: 'role', email: 'hello', message: 'x' }).ok, false);
+  assert.equal(parseLead({ intent: 'role', email: 'a@b.co', message: '  ' }).ok, false);
   assert.equal(parseLead(null).ok, false);
 });
 
 test('flags a filled honeypot as spam', () => {
-  const r = parseLead({ intent: 'audit', contact: 'a@b.co', company: 'bot' });
+  const r = parseLead({ intent: 'role', email: 'a@b.co', message: 'x', company: 'bot' });
   assert.ok(r.ok && r.spam);
 });

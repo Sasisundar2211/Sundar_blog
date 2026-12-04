@@ -3,7 +3,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Get in touch with Sasi Sundar.',
+  description: 'Contact Sasi Sundar about AI and SWE roles or a custom website build.',
   alternates: { canonical: '/contact' },
 };
 
@@ -13,9 +13,10 @@ export default function Contact() {
       <div className="max-w-reading py-14">
         <h1 className="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Contact</h1>
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted">
-          Three things get a fast reply: a 2027 role, a client project with one clear bottleneck, or
-          a place where I got something wrong. For project enquiries, see{' '}
-          <a href="/work" className="text-ink underline decoration-accent/50 underline-offset-4 hover:decoration-accent">work with me</a>.
+          Two things get a fast reply: an internship or full-time AI / SWE role, or a custom website
+          or web portal you want built. Use the{' '}
+          <a href="/work#contact" className="text-ink underline decoration-accent/50 underline-offset-4 hover:decoration-accent">contact form</a>
+          {' '}or email me directly. I reply within 24 hours.
         </p>
 
         <dl className="mt-10 space-y-5">

@@ -2,7 +2,7 @@ import { intents, parseLead } from '@/lib/lead';
 import { site } from '@/lib/site';
 
 /**
- * Emails each lead to the site owner through Resend. Nothing is stored.
+ * Emails each contact-form message to the site owner through Resend. Nothing is stored.
  * Needs RESEND_API_KEY on Vercel. LEAD_TO overrides the destination address.
  * Without a key the route answers 503 so the form can offer a direct email link.
  */
@@ -22,22 +22,27 @@ export async function POST(req: Request) {
   if (!key) return Response.json({ error: 'not_configured' }, { status: 503 });
 
   const { lead } = parsed;
-  const text = [
-    `Intent: ${intents[lead.intent]}`,
-    `Name: ${lead.name || '(not given)'}`,
-    `${lead.contactKind === 'email' ? 'Email' : 'WhatsApp'}: ${lead.contact}`,
-    `Page: ${lead.page || '(unknown)'}`,
-  ].join('\n');
+  // Empty fields are left out rather than printed as placeholders.
+  const rows: [string, string][] = [
+    ['Topic', intents[lead.intent]],
+    ['Name', lead.name],
+    ['Email', lead.email],
+    ['Page', lead.page],
+  ];
+  const text = `${rows
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join('\n')}\n\n${lead.message}`;
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: 'Site leads <onboarding@resend.dev>',
+      from: 'Site contact <onboarding@resend.dev>',
       to: [process.env.LEAD_TO || site.email],
-      subject: `New lead: ${intents[lead.intent]}`,
+      subject: `New message: ${intents[lead.intent]}`,
       text,
-      ...(lead.contactKind === 'email' ? { reply_to: lead.contact } : {}),
+      reply_to: lead.email,
     }),
   }).catch(() => null);
 
