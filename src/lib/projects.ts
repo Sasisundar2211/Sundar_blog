@@ -16,10 +16,10 @@ export const projects: Project[] = [
   {
     slug: 'finance-psu-guide',
     name: 'Finance PSU Guide',
-    badge: 'Live Client Website · Next.js & Supabase',
+    badge: 'Live Client Website · Cloudflare & Neon PostgreSQL',
     client: true,
     description:
-      'Solo commercial exam-prep web platform built and launched end-to-end. Engineered an HMAC SHA-256 verified Razorpay webhook pipeline with idempotent PostgreSQL state locks that cut student onboarding from 48 hours manually to 1.8 seconds across 120 test checkout runs, paired with an authenticated HTML5 Canvas view-only PDF reader (pdfjs-dist) stamping dynamic diagonal user watermarks.',
+      'Solo commercial exam-prep web platform built and launched end-to-end. Engineered an HMAC SHA-256 verified Razorpay webhook pipeline with idempotent event handling, PostgreSQL entitlements, and a server-side watermarked PDF reader.',
     links: [
       { label: 'Visit Live Site', href: 'https://financepsuguide.com' },
       { label: 'Source Code', href: 'https://github.com/Sasisundar2211/finance_psu_guide' },
@@ -28,19 +28,11 @@ export const projects: Project[] = [
   {
     slug: 'memory-enabled-conversation-agent',
     name: 'Memory-Enabled Conversation Agent',
-    badge: 'Open Source · LangGraph & HITL',
+    badge: 'Open Source · Python · Agent Memory Evals',
     description:
-      'LangGraph StateGraph implementation and illustrated technical walkthrough demonstrating two-layer agent memory (InMemorySaver thread checkpoints + InMemoryStore cross-thread JSON namespaces), Pydantic structured triage routing, and Human-in-the-Loop interrupt gates wired to an additive-only memory-manager LLM.',
+      'Cross-modal memory orchestrator in pure Python. Typed memory separates identity, visual preferences, and constraints before prompt composition. Offline eval: 20 scenarios, visual recall 5/5, privacy leaks 0/5, 25 unit tests.',
     links: [
       { label: 'View on GitHub', href: 'https://github.com/Sasisundar2211/memory-enabled-conversation-agent' },
     ],
-  },
-  {
-    slug: 'vouqis-verify',
-    name: 'Vouqis Verify',
-    badge: 'Open Source · Apr 2026 - Jul 2026 · Sunset ($0 Build)',
-    description:
-      'Python CLI and composite GitHub Action built at $0 infrastructure cost to inspect pull-request diffs on AI paths and validate MCP JSON-RPC 2.0 responses across 87 unit tests in 9 modules. Tested with users over 4 months (~80% critical feedback, zero sustained retention) and sunset to focus on commercial web delivery and applied AI roles.',
-    links: [{ label: 'View on GitHub', href: 'https://github.com/Sasisundar2211/VouqisVerify' }],
   },
 ];
