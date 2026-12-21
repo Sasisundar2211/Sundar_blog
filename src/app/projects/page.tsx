@@ -5,7 +5,7 @@ import { ProjectCard } from '@/components/Cards';
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Finance PSU Guide (live client website), a memory-enabled LangGraph conversation agent, and Vouqis Verify, with live sites and public source code.',
+    'Finance PSU Guide (live client website) and a memory-enabled conversation agent in pure Python, with live sites and public source code.',
   alternates: { canonical: '/projects' },
 };
 
@@ -15,7 +15,7 @@ export default function ProjectsIndex() {
       <header className="border-b border-rule py-14">
         <h1 className="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Projects</h1>
         <p className="mt-4 max-w-reading text-[1.0625rem] leading-relaxed text-muted">
-          One live client website and two open-source builds. Every card links to a live site or
+          One live client website and one open-source build. Every card links to a live site or
           public source code.
         </p>
       </header>
