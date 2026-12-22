@@ -34,7 +34,7 @@ export default function Contact() {
           </div>
           <div className="grid gap-1 border-b border-rule pb-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4">
             <dt className="text-xs uppercase tracking-wider text-faint">X</dt>
-            <dd><a href={site.x} target="_blank" rel="noreferrer" className="text-ink underline decoration-accent/50 underline-offset-4 hover:decoration-accent">@SasiSundar09</a></dd>
+            <dd><a href={site.x} target="_blank" rel="noreferrer" className="text-ink underline decoration-accent/50 underline-offset-4 hover:decoration-accent">@sasisundardev</a></dd>
           </div>
           <div className="grid gap-1 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4">
             <dt className="text-xs uppercase tracking-wider text-faint">Based in</dt>
