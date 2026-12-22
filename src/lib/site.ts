@@ -10,7 +10,7 @@ export const site = {
   email: 'sasisundhar2211@gmail.com',
   github: 'https://github.com/Sasisundar2211',
   linkedin: 'https://www.linkedin.com/in/sasi-sundar',
-  x: 'https://x.com/SasiSundar09',
+  x: 'https://x.com/sasisundardev',
   location: 'Visakhapatnam, Andhra Pradesh, India · UTC+5:30',
   /** Shown only when the file exists in public/. */
   resume: '/BSV_Sasi_Sundar_Final_Resume_2026.pdf',
